@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Trigonométrica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            margin: 0;
+        }
+
+        .interactive-demo {
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            color: white;
+            padding: 2rem;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(253, 121, 168, 0.4);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .demo-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .emoji {
+            font-size: 2.5rem;
+        }
+
+        .demo-description {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .angle-display {
+            font-size: 4rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+        }
+
+        .slider-container {
+            margin: 2rem 0;
+        }
+
+        .slider-label {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .slider {
+            width: 100%;
+            height: 12px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .values-display {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .value-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .value-number {
+            font-size: 2rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem;
+            border-radius: 10px;
+        }
+
+        .formula-reminder {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .formula-text {
+            font-size: 1rem;
+            margin: 0.5rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0.5rem;
+            }
+            
+            .interactive-demo {
+                padding: 1.5rem;
+                max-width: 100%;
+                border-radius: 15px;
+            }
+            
+            .demo-title {
+                font-size: 1.3rem;
+            }
+            
+            .demo-description {
+                font-size: 0.9rem;
+            }
+            
+            .angle-display {
+                font-size: 2.5rem;
+                padding: 1rem;
+                margin: 1.5rem 0;
+            }
+            
+            .values-display {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+            
+            .value-card {
+                padding: 1rem;
+            }
+            
+            .value-title {
+                font-size: 1.1rem;
+            }
+            
+            .value-number {
+                font-size: 1.3rem;
+                padding: 0.6rem;
+            }
+            
+            .formula-reminder {
+                padding: 1rem;
+                margin-top: 1.5rem;
+            }
+            
+            .formula-text {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .interactive-demo {
+                padding: 1rem;
+                border-radius: 10px;
+            }
+            
+            .demo-title {
+                font-size: 1.1rem;
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+            
+            .emoji {
+                font-size: 2rem;
+            }
+            
+            .demo-description {
+                font-size: 0.8rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .angle-display {
+                font-size: 2rem;
+                padding: 0.8rem;
+                margin: 1rem 0;
+            }
+            
+            .slider-label {
+                font-size: 1rem;
+            }
+            
+            .value-title {
+                font-size: 1rem;
+            }
+            
+            .value-number {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Animaciones */
+        .value-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .value-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .value-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="interactive-demo">
+        <h3 class="demo-title">
+            <span class="emoji">🎛️</span>
+            Demostración Interactiva
+        </h3>
+        <p class="demo-description">
+            Mueve el control para ver cómo cambian los valores trigonométricos
+        </p>
+        
+        <div class="angle-display" id="angleDisplay">45°</div>
+        
+        <div class="slider-container">
+            <div class="slider-label">Desliza para cambiar el ángulo</div>
+            <input type="range" class="slider" id="angleSlider" min="0" max="360" value="45" oninput="updateValues()">
+        </div>
+        
+        <div class="values-display">
+            <div class="value-card">
+                <div class="value-title">Seno</div>
+                <div class="value-number" id="sinValue">0.707</div>
+            </div>
+            <div class="value-card">
+                <div class="value-title">Coseno</div>
+                <div class="value-number" id="cosValue">0.707</div>
+            </div>
+            <div class="value-card">
+                <div class="value-title">Tangente</div>
+                <div class="value-number" id="tanValue">1.000</div>
+            </div>
+        </div>
+
+        <div class="formula-reminder">
+            <strong>Recuerda:</strong>
+            <div class="formula-text">sen²(θ) + cos²(θ) = 1</div>
+            <div class="formula-text">tan(θ) = sen(θ) / cos(θ)</div>
+        </div>
+    </div>
+
+    <script>
+        function updateValues() {
+            const angle = parseFloat(document.getElementById('angleSlider').value);
+            const angleRad = angle * Math.PI / 180;
+            
+            // Actualizar display del ángulo
+            document.getElementById('angleDisplay').textContent = angle + '°';
+            
+            // Calcular valores trigonométricos
+            const sinValue = Math.sin(angleRad);
+            const cosValue = Math.cos(angleRad);
+            const tanValue = Math.tan(angleRad);
+            
+            // Actualizar displays
+            document.getElementById('sinValue').textContent = sinValue.toFixed(3);
+            document.getElementById('cosValue').textContent = cosValue.toFixed(3);
+            
+            // Manejar valores especiales para tangente
+            if (Math.abs(tanValue) > 1000) {
+                document.getElementById('tanValue').textContent = '∞';
+            } else if (Math.abs(tanValue) < 0.001) {
+                document.getElementById('tanValue').textContent = '0.000';
+            } else {
+                document.getElementById('tanValue').textContent = tanValue.toFixed(3);
+            }
+            
+            // Añadir efecto visual cuando cambian los valores
+            document.querySelectorAll('.value-number').forEach(el => {
+                el.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    el.style.transform = 'scale(1)';
+                }, 150);
+            });
+        }
+
+        // Inicializar valores al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            updateValues();
+        });
+
+        // Agregar efecto de transición suave
+        document.getElementById('angleSlider').addEventListener('input', function() {
+            this.style.background = `linear-gradient(to right, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.8) ${this.value/360*100}%, rgba(255,255,255,0.3) ${this.value/360*100}%, rgba(255,255,255,0.3) 100%)`;
+        });
+    </script>
+</body>
+</html>
